@@ -34,23 +34,23 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- entry signal (window in slots; ~2.5 slots/sec, so 300 slots ~ 2 min) ---
 WINDOW = 300
-MIN_AGE = 120               # skip the bundled-launch opening
-MAX_AGE = 20000             # stale curves rarely restart inside 6h
-MIN_REAL = 2 * SOL          # curve must hold real SOL (also sets the 1% cap)
-MAX_REAL = 70 * SOL         # near completion the remaining upside is thin
-MIN_NET_FLOW = 700_000_000  # 0.7 SOL net inflow over the window
-MIN_BUYS = 7
-MIN_BUYERS = 5              # distinct wallets: breadth, not one whale
-MAX_BUYER_SHARE = 0.50      # largest buyer <= 50% of window buy SOL
-MIN_PRICE_UP = 0.04         # price vs window start
-MAX_PRICE_UP = 0.90         # already vertical: late, skip
-NEAR_HIGH = 0.82            # price >= 82% of window high
-MAX_SELL_RATIO = 0.45       # window sell SOL / buy SOL
+MIN_AGE = 300 # skip the bundled-launch opening
+MAX_AGE = 9000 # stale curves rarely restart inside 6h
+MIN_REAL = 5 * SOL # curve must hold real SOL (also sets the 1% cap)
+MAX_REAL = 45 * SOL # near completion the remaining upside is thin
+MIN_NET_FLOW = 2_000_000_000 # 2 SOL net inflow over the window
+MIN_BUYS = 14 
+MIN_BUYERS = 9 # distinct wallets: breadth, not one whale
+MAX_BUYER_SHARE = 0.40 # largest buyer <= 40% of window buy SOL
+MIN_PRICE_UP = 0.10 # price vs window start
+MAX_PRICE_UP = 0.65 # already vertical: late, skip
+NEAR_HIGH = 0.90 # price >= 90% of window high
+MAX_SELL_RATIO = 0.32 # window sell SOL / buy SOL
 
 # --- sizing ---
-FIRST_TRANCHE = 120_000_000     # 0.12 SOL
-ADD_TRANCHE = 100_000_000       # 0.10 SOL
-MAX_POSITION = 350_000_000      # 0.35 SOL per coin, all tranches
+FIRST_TRANCHE = 250_000_000
+ADD_TRANCHE = 150_000_000 # 0.15 SOL
+MAX_POSITION = 600_000_000
 MAX_ADDS = 3
 ADD_DELAY = 60                  # slots between tranches
 MIN_BUY = 15_000_000            # 0.015 SOL: below this fees dominate
@@ -58,23 +58,23 @@ BUY_SLIPPAGE_BPS = 800
 SELL_SLIPPAGE_BPS = 10_000
 
 # --- exits (ratios of estimated liquidation value to cost) ---
-TAKE_PROFIT = 1.38
-STOP_LOSS = 0.88
+TAKE_PROFIT = 1.50 
+STOP_LOSS = 0.90 
 TRAIL_ARM = 1.18
 TRAIL_GIVEBACK = 0.10       # exit if value falls 10% from peak once armed
-MAX_HOLD = 2400             # slots (~16 min)
+MAX_HOLD = 3600 # slots (~24 min)
 FADE_WINDOW = 200
 FADE_NET = -500_000_000     # net outflow worse than -0.5 SOL: leave
-COOLDOWN = 1500             # slots before the same coin may be re-entered
-MAX_ENTRIES_PER_COIN = 2
+COOLDOWN = 4000 # slots before the same coin may be re-entered
+MAX_ENTRIES_PER_COIN = 1 
 
 # --- guardrail pace probes ---
-PROBE_SIZE = 20_000_000     # 0.02 SOL (>= 0.01 SOL round-trip minimum)
+PROBE_SIZE = 20_000_000 # 0.02 SOL (>= 0.01 SOL round-trip minimum)
 PROBE_MIN_REAL = 5 * SOL
-PROBE_TP = 1.09
-PROBE_SL = 0.94
-PROBE_HOLD = 700
-PACE_START = 6000           # slots before pace is judged
+PROBE_TP = 1.09 
+PROBE_SL = 0.94 
+PROBE_HOLD = 700 
+PACE_START = 6000 # slots before pace is judged
 PACE_SLOTS_PER_COIN = 2000  # 20 coins by ~40k slots, inside a 6h window
 
 tape = {}          # mint -> list of (slot, is_buy, sol, user, price)
