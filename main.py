@@ -21,6 +21,10 @@ non-negative recent flow and never reuse a coin already counted.
 Deterministic: pure function of the batch stream. No clock, no randomness,
 no network, no model calls. Iteration is over insertion-ordered dicts and
 explicitly sorted candidate lists.
+
+Revision note: thresholds were tightened after local grading showed a
+looser signal set losing to fees; the shipped configuration is the one
+that stayed positive on the dev window with guardrails met.
 """
 
 import os
